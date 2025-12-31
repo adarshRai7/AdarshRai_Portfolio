@@ -73,10 +73,11 @@ const Contact = () => {
         <div className="container mx-auto max-w-5xl">
           <SectionTitle
             title="Contact Me"
-            subtitle="Get in touch before I write another line of code, whether you have a project in mind or want to discuss opportunities, I’d love to hear from you."
+            subtitle="Get in touch before I write another line of code, whether you have a project in mind or want to discuss opportunities, I'd love to hear from you."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Contact Form */}
             <div className="glass-card p-6 md:p-8 hover-lift">
               <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-6">
                 Send a Message
@@ -161,12 +162,14 @@ const Contact = () => {
               </form>
             </div>
 
+            {/* Contact Information */}
             <div className="space-y-6">
+              {/* Availability Card */}
               <div className="glass-card p-6 hover-lift gradient-border">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-3 h-3 bg-primary rounded-full animate-pulse-glow" />
-                  <span className="text-primary font-medium">
-                  Available for opportunities
+                  <span className="text-primary font-medium text-sm sm:text-base">
+                    Available for opportunities
                   </span>
                 </div>
                 <p className="text-muted-foreground text-sm">
@@ -174,6 +177,8 @@ const Contact = () => {
                   project, job offer, or just want to connect — let's talk!
                 </p>
               </div>
+
+              {/* Contact Info Card */}
               <div className="glass-card p-6 md:p-8 hover-lift">
                 <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-6">
                   Contact Information
@@ -183,13 +188,13 @@ const Contact = () => {
                   {contactInfo.map((item) => (
                     <div
                       key={item.label}
-                      className="flex items-center gap-4 p-4 rounded-xl bg-surface/50 border border-border/30 hover:border-primary/50 transition-all duration-300 group"
+                      className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-surface/50 border border-border/30 hover:border-primary/50 transition-all duration-300 group"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <item.icon className="w-5 h-5 text-primary" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors flex-shrink-0">
+                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm text-muted-foreground">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs sm:text-sm text-muted-foreground mb-1">
                           {item.label}
                         </p>
                         {item.href ? (
@@ -197,16 +202,18 @@ const Contact = () => {
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-foreground hover:text-primary transition-colors flex items-center gap-1"
+                            className="text-sm sm:text-base text-foreground hover:text-primary transition-colors flex items-center gap-1 break-all"
                           >
-                            {item.value}
+                            <span className="truncate">{item.value}</span>
                             <ArrowRight
                               size={14}
-                              className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
+                              className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all flex-shrink-0"
                             />
                           </a>
                         ) : (
-                          <p className="text-foreground">{item.value}</p>
+                          <p className="text-sm sm:text-base text-foreground break-words">
+                            {item.value}
+                          </p>
                         )}
                       </div>
                     </div>
